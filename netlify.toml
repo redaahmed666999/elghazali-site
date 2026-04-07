@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "server"
+
+[[redirects]]
+  # توجيه طلبات تسجيل الدخول والبيانات إلى السيرفر
+  from = "/api/*"
+  to = "/.netlify/functions/server/:splat"
+  status = 200
+
+[[redirects]]
+  # توجيه باقي الصفحات للواجهة الأمامية (React/Vite)
+  from = "/*"
+  to = "/index.html"
+  status = 200
